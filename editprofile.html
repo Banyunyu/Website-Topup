@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile - MangTopUp</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2d6ae3;
+            --secondary: #1a1a2e;
+            --accent: #ff5722;
+            --light: #f8f9fa;
+            --dark: #121212;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-outline {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Profile Section */
+        .profile-section {
+            padding: 40px 0;
+        }
+        
+        .profile-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .profile-header h2 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+        
+        .profile-header p {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+        
+        .profile-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 30px;
+        }
+        
+        .profile-sidebar {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            height: fit-content;
+        }
+        
+        .profile-avatar {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+        
+        .avatar-img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .avatar-upload {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .avatar-upload-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .avatar-upload-btn:hover {
+            background: #1a5fd8;
+        }
+        
+        #avatarInput {
+            display: none;
+        }
+        
+        .user-level {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .level-badge {
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 10px;
+        }
+        
+        .level-progress {
+            background: #e0e0e0;
+            border-radius: 10px;
+            height: 8px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        
+        .level-progress-bar {
+            background: linear-gradient(135deg, #ffd700, #ffa500);
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+        
+        .profile-stats {
+            margin-top: 25px;
+        }
+        
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+        
+        .stat-value {
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        
+        .badges-section {
+            margin-top: 25px;
+        }
+        
+        .badges-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--secondary);
+        }
+        
+        .badges-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .badge-item {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 10px;
+            text-align: center;
+            border: 2px solid #e9ecef;
+        }
+        
+        .badge-item.active {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+        
+        .badge-icon {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .badge-name {
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        .profile-content {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--secondary);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(45, 106, 227, 0.1);
+            outline: none;
+        }
+        
+        textarea.form-control {
+            resize: vertical;
+            min-height: 100px;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .purchase-history {
+            margin-top: 30px;
+        }
+        
+        .history-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--secondary);
+        }
+        
+        .history-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+        
+        .history-game {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .history-game-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            background: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+        
+        .history-details h4 {
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .history-details p {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+        
+        .history-amount {
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .profile-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .badges-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>MangTopUp</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="home.html">Beranda</a>
+                    <a href="#">Top Up</a>
+                    <a href="#">Voucher</a>
+                    <a href="#">Promo</a>
+                    <a href="#">Bantuan</a>
+                </div>
+                <div class="user-actions" id="userActions">
+                    <!-- Will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Profile Section -->
+    <section class="profile-section">
+        <div class="container">
+            <div class="profile-header">
+                <h2>Edit Profil</h2>
+                <p>Kelola informasi profil dan lihat statistik akun Anda</p>
+            </div>
+            
+            <div class="profile-container">
+                <!-- Sidebar -->
+                <div class="profile-sidebar">
+                    <div class="profile-avatar">
+                        <div class="avatar-upload">
+                            <img id="avatarPreview" src="https://via.placeholder.com/150" alt="Profile Avatar" class="avatar-img">
+                            <input type="file" id="avatarInput" accept="image/*">
+                            <button class="avatar-upload-btn" onclick="document.getElementById('avatarInput').click()">
+                                <i class="fas fa-camera"></i> Ganti Foto Profil
+                            </button>
+                        </div>
+                        <h3 id="userName">Nama Pengguna</h3>
+                        <p id="userEmail" style="color: var(--gray); font-size: 0.9rem;">user@example.com</p>
+                    </div>
+                    
+                    <div class="user-level">
+                        <div class="level-badge" id="levelBadge">Level 1 - Pemula</div>
+                        <div class="level-progress">
+                            <div class="level-progress-bar" id="levelProgress" style="width: 30%"></div>
+                        </div>
+                        <p style="font-size: 0.8rem; color: var(--gray);">30% menuju Level 2</p>
+                    </div>
+                    
+                    <div class="profile-stats">
+                        <div class="stat-item">
+                            <span class="stat-label">Total Top Up</span>
+                            <span class="stat-value" id="totalTopup">0x</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Total Pengeluaran</span>
+                            <span class="stat-value" id="totalSpent">Rp 0</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Member sejak</span>
+                            <span class="stat-value" id="memberSince">2025</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-label">Poin Loyalty</span>
+                            <span class="stat-value" id="loyaltyPoints">0 pts</span>
+                        </div>
+                    </div>
+                    
+                    <div class="badges-section">
+                        <div class="badges-title">Badges & Achievement</div>
+                        <div class="badges-grid">
+                            <div class="badge-item active">
+                                <div class="badge-icon"><i class="fas fa-user-plus"></i></div>
+                                <div class="badge-name">Newbie</div>
+                            </div>
+                            <div class="badge-item">
+                                <div class="badge-icon"><i class="fas fa-shopping-cart"></i></div>
+                                <div class="badge-name">First Buy</div>
+                            </div>
+                            <div class="badge-item">
+                                <div class="badge-icon"><i class="fas fa-gamepad"></i></div>
+                                <div class="badge-name">Gamer</div>
+                            </div>
+                            <div class="badge-item">
+                                <div class="badge-icon"><i class="fas fa-crown"></i></div>
+                                <div class="badge-name">VIP</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Content -->
+                <div class="profile-content">
+                    <h3 style="margin-bottom: 20px; color: var(--secondary);">Informasi Profil</h3>
+                    
+                    <form id="profileForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fullName">Nama Lengkap</label>
+                                <input type="text" id="fullName" class="form-control" placeholder="Masukkan nama lengkap Anda">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="username">Username</label>
+                                <input type="text" id="username" class="form-control" placeholder="Masukkan username">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="profileEmail">Email</label>
+                            <input type="email" id="profileEmail" class="form-control" placeholder="Masukkan email Anda">
+                        </div>
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phoneNumber">Nomor Telepon</label>
+                                <input type="tel" id="phoneNumber" class="form-control" placeholder="Masukkan nomor telepon">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="birthDate">Tanggal Lahir</label>
+                                <input type="date" id="birthDate" class="form-control">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="bio">Deskripsi Profil</label>
+                            <textarea id="bio" class="form-control" placeholder="Ceritakan sedikit tentang diri Anda..."></textarea>
+                        </div>
+                        
+                        <div class="action-buttons">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Simpan Perubahan
+                            </button>
+                            <button type="button" class="btn btn-outline" style="color: #333; border-color: #ddd;" onclick="window.location.href='home.html'">
+                                <i class="fas fa-times"></i> Batal
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="purchase-history">
+                        <div class="history-title">Riwayat Top Up Terbaru</div>
+                        
+                        <div id="purchaseHistory">
+                            <!-- Purchase history will be populated by JavaScript -->
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 20px;">
+                            <button class="btn btn-outline" style="color: var(--primary); border-color: var(--primary);">
+                                <i class="fas fa-history"></i> Lihat Semua Riwayat
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Update user interface based on login status
+        function updateUserInterface() {
+            const userActions = document.getElementById('userActions');
+            const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+            
+            if (currentUser) {
+                userActions.innerHTML = `
+                    <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
+                        <div class="user-avatar" style="width: 35px; height: 35px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 0.9rem;">
+                            ${currentUser.name.charAt(0).toUpperCase()}
+                        </div>
+                        <span style="color: white; font-weight: 500;">Halo, ${currentUser.name}</span>
+                        <a href="home.html" class="btn btn-outline">Kembali</a>
+                    </div>
+                `;
+                
+                // Update profile data
+                updateProfileData();
+            } else {
+                window.location.href = 'login.html';
+            }
+        }
+
+        // Update profile data from localStorage
+        function updateProfileData() {
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            
+            // Basic info
+            document.getElementById('userName').textContent = currentUser.name;
+            document.getElementById('userEmail').textContent = currentUser.email;
+            document.getElementById('fullName').value = currentUser.name;
+            document.getElementById('profileEmail').value = currentUser.email;
+            document.getElementById('username').value = userData.username || currentUser.name.toLowerCase().replace(' ', '');
+            
+            // Additional info
+            document.getElementById('phoneNumber').value = userData.phoneNumber || '';
+            document.getElementById('birthDate').value = userData.birthDate || '';
+            document.getElementById('bio').value = userData.bio || '';
+            
+            // Stats
+            document.getElementById('totalTopup').textContent = userData.totalTopup || '0x';
+            document.getElementById('totalSpent').textContent = userData.totalSpent || 'Rp 0';
+            document.getElementById('memberSince').textContent = new Date(currentUser.joinDate).getFullYear();
+            document.getElementById('loyaltyPoints').textContent = userData.loyaltyPoints || '0 pts';
+            
+            // Level and progress
+            const totalSpent = parseInt(userData.totalSpent?.replace(/\D/g, '') || 0);
+            const level = Math.min(Math.floor(totalSpent / 100000) + 1, 10);
+            const progress = (totalSpent % 100000) / 100000 * 100;
+            
+            document.getElementById('levelBadge').textContent = `Level ${level} - ${getLevelName(level)}`;
+            document.getElementById('levelProgress').style.width = `${progress}%`;
+            
+            // Avatar
+            if (userData.avatar) {
+                document.getElementById('avatarPreview').src = userData.avatar;
+            }
+            
+            // Purchase history
+            updatePurchaseHistory(userData.purchaseHistory || []);
+        }
+
+        // Get level name based on level number
+        function getLevelName(level) {
+            const levels = {
+                1: 'Pemula',
+                2: 'Penggemar',
+                3: 'Enthusiast',
+                4: 'Expert',
+                5: 'Master',
+                6: 'Grand Master',
+                7: 'Legend',
+                8: 'Mythic',
+                9: 'Mythical Glory',
+                10: 'Immortal'
+            };
+            return levels[level] || 'Pemula';
+        }
+
+        // Update purchase history
+        function updatePurchaseHistory(history) {
+            const historyContainer = document.getElementById('purchaseHistory');
+            
+            if (history.length === 0) {
+                historyContainer.innerHTML = `
+                    <div style="text-align: center; padding: 40px; color: var(--gray);">
+                        <i class="fas fa-shopping-cart" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                        <p>Belum ada riwayat top up</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            historyContainer.innerHTML = history.map(purchase => `
+                <div class="history-item">
+                    <div class="history-game">
+                        <div class="history-game-icon">
+                            <i class="fas fa-gamepad"></i>
+                        </div>
+                        <div class="history-details">
+                            <h4>${purchase.game}</h4>
+                            <p>${purchase.date} • ${purchase.item}</p>
+                        </div>
+                    </div>
+                    <div class="history-amount">${purchase.amount}</div>
+                </div>
+            `).join('');
+        }
+
+        // Avatar upload
+        document.getElementById('avatarInput').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('avatarPreview').src = e.target.result;
+                    
+                    // Save to localStorage
+                    const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+                    userData.avatar = e.target.result;
+                    localStorage.setItem('userData', JSON.stringify(userData));
+                    
+                    alert('Foto profil berhasil diubah!');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Profile form submission
+        document.getElementById('profileForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            const currentUser = JSON.parse(localStorage.getItem('currentUser'));
+            
+            // Update user data
+            userData.username = document.getElementById('username').value;
+            userData.phoneNumber = document.getElementById('phoneNumber').value;
+            userData.birthDate = document.getElementById('birthDate').value;
+            userData.bio = document.getElementById('bio').value;
+            
+            // Update user name if changed
+            const newName = document.getElementById('fullName').value;
+            if (newName !== currentUser.name) {
+                currentUser.name = newName;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                document.getElementById('userName').textContent = newName;
+            }
+            
+            localStorage.setItem('userData', JSON.stringify(userData));
+            alert('Profil berhasil diperbarui!');
+        });
+
+        // Initialize sample data if not exists
+        function initializeSampleData() {
+            const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+            
+            if (!userData.purchaseHistory) {
+                userData.purchaseHistory = [
+                    {
+                        game: "Mobile Legends",
+                        item: "100 Diamonds",
+                        amount: "Rp 15.000",
+                        date: "10 Nov 2025"
+                    },
+                    {
+                        game: "PUBG Mobile",
+                        item: "60 UC",
+                        amount: "Rp 12.000",
+                        date: "8 Nov 2025"
+                    },
+                    {
+                        game: "Free Fire",
+                        item: "50 Diamonds",
+                        amount: "Rp 7.000",
+                        date: "5 Nov 2025"
+                    }
+                ];
+                userData.totalTopup = "3x";
+                userData.totalSpent = "Rp 34.000";
+                userData.loyaltyPoints = "340 pts";
+                
+                localStorage.setItem('userData', JSON.stringify(userData));
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateUserInterface();
+            initializeSampleData();
+        });
+    </script>
+</body>
+</html>

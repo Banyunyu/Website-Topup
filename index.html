@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GameTopUp - Top Up Game Online Terpercaya</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        :root {
+            --primary: #2d6ae3;
+            --secondary: #1a1a2e;
+            --accent: #ff5722;
+            --light: #f8f9fa;
+            --dark: #121212;
+            --gray: #6c757d;
+        }
+        
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .logo img {
+            height: 40px;
+        }
+        
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        .user-actions {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .btn {
+            padding: 8px 16px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+        
+        .btn-login {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+        
+        .btn-register {
+            background: var(--accent);
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+            url('https://img.tempo.co/indonesiana/images/all/2025/10/12/f202510122226515.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+        }
+        
+        .btn-hero {
+            background: var(--accent);
+            color: white;
+            padding: 12px 30px;
+            font-size: 1.1rem;
+        }
+        
+        /* Event Banner */
+        .event-banner {
+            background: linear-gradient(135deg, #ff9a00, #ff2e00);
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .event-banner h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        /* Popular Games Section */
+        .section-title {
+            font-size: 1.8rem;
+            margin: 30px 0 20px;
+            color: var(--secondary);
+            border-left: 5px solid var(--accent);
+            padding-left: 15px;
+        }
+        
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .game-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: center;
+            cursor: pointer;
+        }
+        
+        .game-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .game-img {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .game-name {
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        /* Categories Section */
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: center;
+            cursor: pointer;
+            border-top: 4px solid var(--primary);
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-img {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+        }
+        
+        .category-name {
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        /* Other Categories Section */
+        .other-categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .other-category-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+            text-align: center;
+            cursor: pointer;
+            border-top: 4px solid var(--accent);
+        }
+        
+        .other-category-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .other-category-img {
+            height: 120px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #f8f9fa;
+        }
+        
+        .other-category-name {
+            padding: 15px;
+            font-weight: 600;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .games-grid, .categories-grid, .other-categories-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            }
+        }
+    </style>
+</head>
+
+<script>
+    // Function to update user interface based on login status
+function updateUserInterface() {
+    const userActions = document.querySelector('.user-actions');
+    const currentUser = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    
+    if (currentUser) {
+        // User is logged in
+        const userData = JSON.parse(localStorage.getItem('userData') || '{}');
+        const avatar = userData.avatar || `https://ui-avatars.com/api/?name=${encodeURIComponent(currentUser.name)}&background=ff5722&color=fff&size=35`;
+        
+        userActions.innerHTML = `
+            <div class="user-info" style="display: flex; align-items: center; gap: 10px;">
+                <img src="${avatar}" alt="Avatar" style="width: 35px; height: 35px; border-radius: 50%; object-fit: cover; border: 2px solid white;">
+                <div style="display: flex; flex-direction: column;">
+                    <span style="color: white; font-weight: 500; font-size: 0.9rem;">Halo, ${currentUser.name}</span>
+                    <div style="display: flex; gap: 8px; margin-top: 2px;">
+                        <a href="editprofile.html" class="btn-profile" style="background: transparent; color: white; border: 1px solid white; padding: 2px 8px; text-decoration: none; border-radius: 12px; font-size: 0.7rem;">
+                            <i class="fas fa-user-edit"></i> Edit Profil
+                        </a>
+                        <button class="btn-logout" style="background: transparent; color: white; border: 1px solid white; padding: 2px 8px; border-radius: 12px; font-size: 0.7rem; cursor: pointer;">
+                            <i class="fas fa-sign-out-alt"></i> Keluar
+                        </button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        // Add logout functionality
+        const logoutBtn = document.querySelector('.btn-logout');
+        logoutBtn.addEventListener('click', function() {
+            localStorage.removeItem('currentUser');
+            updateUserInterface();
+            // Show logout message
+            alert('Anda telah berhasil keluar.');
+        });
+    } else {
+        // User is not logged in
+        userActions.innerHTML = `
+            <button class="btn btn-login">Masuk</button>
+            <button class="btn btn-register">Daftar</button>
+        `;
+        
+        // Add login/register functionality
+        const loginBtn = document.querySelector('.btn-login');
+        const registerBtn = document.querySelector('.btn-register');
+        
+        loginBtn.addEventListener('click', function() {
+            window.location.href = 'login.html';
+        });
+        
+        registerBtn.addEventListener('click', function() {
+            window.location.href = 'login.html';
+        });
+    }
+}
+
+    // Update UI when page loads
+    document.addEventListener('DOMContentLoaded', function() {
+        updateUserInterface();
+        
+        // Existing game and category generation code
+        const popularGames = [
+            // ... existing popularGames array ...
+        ];
+
+        const categories = [
+            // ... existing categories array ...
+        ];
+
+        const otherCategories = [
+            // ... existing otherCategories array ...
+        ];
+
+        // Generate game cards
+        const gamesGrid = document.querySelector('.games-grid');
+        
+        popularGames.forEach(game => {
+            const gameCard = document.createElement('div');
+            gameCard.className = 'game-card';
+            
+            gameCard.innerHTML = `
+                <div class="game-img" style="background-image: url('${game.image}')">
+                </div>
+                <div class="game-name">${game.name}</div>
+            `;
+            
+            gamesGrid.appendChild(gameCard);
+        });
+
+        // Generate category cards
+        const categoriesGrid = document.querySelectorAll('.categories-grid')[0];
+        
+        categories.forEach(category => {
+            const categoryCard = document.createElement('div');
+            categoryCard.className = 'category-card';
+            
+            categoryCard.innerHTML = `
+                <div class="category-img" style="background-image: url('${category.image}')">
+                </div>
+                <div class="category-name">${category.name}</div>
+            `;
+            
+            categoriesGrid.appendChild(categoryCard);
+        });
+
+        // Generate other category cards
+        const otherCategoriesGrid = document.querySelector('.other-categories-grid');
+        
+        otherCategories.forEach(category => {
+            const categoryCard = document.createElement('div');
+            categoryCard.className = 'other-category-card';
+            
+            categoryCard.innerHTML = `
+                <div class="other-category-img" style="background-image: url('${category.image}')">
+                </div>
+                <div class="other-category-name">${category.name}</div>
+            `;
+            
+            otherCategoriesGrid.appendChild(categoryCard);
+        });
+    });
+</script>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-gamepad"></i>
+                    <h1>MangTopUp</h1>
+                </div>
+                <div class="nav-links">
+                    <a href="home.html">Beranda</a>
+                    <a href="#">Top Up</a>
+                    <a href="#">Voucher</a>
+                    <a href="#">Promo</a>
+                    <a href="#">Bantuan</a>
+                </div>
+                <div class="user-actions">
+                    <button class="btn btn-login">Masuk</button>
+                    <button class="btn btn-register">Daftar</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h2>Top Up Game Favorit Anda dengan Mudah</h2>
+            <p>Layanan top up game online tercepat dan terpercaya dengan harga terjangkau</p>
+            <button class="btn btn-hero">Top Up Sekarang</button>
+        </div>
+    </section>
+
+
+    <!-- Popular Games Section -->
+    <div class="container">
+        <h2 class="section-title">POPULER SEKARANG</h2>
+        <div class="games-grid">
+            <!-- Game cards will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="container">
+        <h2 class="section-title">KATEGORI TOP UP GAME</h2>
+        <div class="categories-grid">
+            <!-- Category cards will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Other Categories Section -->
+    <div class="container">
+        <h2 class="section-title">KATEGORI TOP UP LAINNYA</h2>
+        <div class="other-categories-grid">
+            <!-- Other category cards will be generated by JavaScript -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Layanan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Top Up Game</a></li>
+                        <li><a href="#">Voucher Game</a></li>
+                        <li><a href="#">Pulsa & Paket Data</a></li>
+                        <li><a href="#">Bayar Tagihan</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Bantuan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Cara Top Up</a></li>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Hubungi Kami</a></li>
+                        <li><a href="#">Syarat & Ketentuan</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Perusahaan</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Tentang Kami</a></li>
+                        <li><a href="#">Karir</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Kebijakan Privasi</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Ikuti Kami</h3>
+                    <ul class="footer-links">
+                        <li><a href="#"><i class="fab fa-facebook"></i> Facebook</a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i> Instagram</a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i> Twitter</a></li>
+                        <li><a href="#"><i class="fab fa-youtube"></i> YouTube</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2025 GameTopUp. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Popular games data with actual game images
+        const popularGames = [
+            { 
+                name: "Mobile Legends", 
+                image: "https://cdn.prod.website-files.com/65956e2711516206d2d1258f/67c597753236d97f8a97978d_cover.webp" 
+            },
+            { 
+                name: "Roblox", 
+                image: "https://awsimages.detik.net.id/visual/2020/10/28/roblox_169.png?w=650" 
+            },
+            { 
+                name: "PUBG Mobile", 
+                image: "https://thumb.viva.id/vivadigital/665x374/2025/06/18/6852e972125e8-pubg-mobile_digital.jpg" 
+            },
+            { 
+                name: "Free Fire", 
+                image: "https://mahasiswaindonesia.id/wp-content/uploads/2025/08/Free-Fire-berasal-dari-negara-mana.webp" 
+            },
+            { 
+                name: "Honor Of Kings", 
+                image: "https://www.levelinfinite.com/wp-content/uploads/2024/03/honor-of-kings-global-launch-pc.jpg" 
+            },
+            { 
+                name: "Genshin Impact", 
+                image: "https://image.api.playstation.com/vulcan/ap/rnd/202508/2602/cc615ad198b2727cea3aa9f63c68577d5aa322f4ec974905.jpg" 
+            },
+            { 
+                name: "Call of Duty", 
+                image: "https://klasika.kompas.id/wp-content/uploads/2019/10/1510-call-duty-klasika-1.jpg" 
+            },
+            { 
+                name: "Valorant", 
+                image: "https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-892482f9cbec5827c7c4989d7feb2bf1" 
+            },
+            { 
+                name: "League of Legends", 
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd42Ia4ljXpfsa0Nsu1uUkZ4KQKhOBl50M1g&s" 
+            },
+            { 
+                name: "Apex Legends", 
+                image: "https://img-eshop.cdn.nintendo.net/i/7dcb53d178e88a9f9ce8b4316188cc557a7e716e89e8223be2144c85c790fb15.jpg" 
+            },
+            
+        ];
+
+        // Category data with 50 items
+        const categories = [
+            { 
+                name: "Mobile Legends", 
+                image: "https://cdn.prod.website-files.com/65956e2711516206d2d1258f/67c597753236d97f8a97978d_cover.webp" 
+            },
+            { 
+                name: "PUBG Mobile", 
+                image: "https://thumb.viva.id/vivadigital/665x374/2025/06/18/6852e972125e8-pubg-mobile_digital.jpg" 
+            },
+            { 
+                name: "Free Fire", 
+                image: "https://mahasiswaindonesia.id/wp-content/uploads/2025/08/Free-Fire-berasal-dari-negara-mana.webp" 
+            },
+            { 
+                name: "Honor of Kings", 
+                image: "https://www.levelinfinite.com/wp-content/uploads/2024/03/honor-of-kings-global-launch-pc.jpg" 
+            },
+            { 
+                name: "Roblox", 
+                image: "https://awsimages.detik.net.id/visual/2020/10/28/roblox_169.png?w=650" 
+            },
+            { 
+                name: "Genshin Impact", 
+                image: "https://image.api.playstation.com/vulcan/ap/rnd/202508/2602/cc615ad198b2727cea3aa9f63c68577d5aa322f4ec974905.jpg" 
+            },
+            { 
+                name: "Call of Duty", 
+                image: "https://klasika.kompas.id/wp-content/uploads/2019/10/1510-call-duty-klasika-1.jpg" 
+            },
+            { 
+                name: "Valorant", 
+                image: "https://cdn1.epicgames.com/offer/cbd5b3d310a54b12bf3fe8c41994174f/EGS_VALORANT_RiotGames_S1_2560x1440-892482f9cbec5827c7c4989d7feb2bf1" 
+            },
+            { 
+                name: "League of Legends", 
+                image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSd42Ia4ljXpfsa0Nsu1uUkZ4KQKhOBl50M1g&s" 
+            },
+            { 
+                name: "Apex Legends", 
+                image: "https://img-eshop.cdn.nintendo.net/i/7dcb53d178e88a9f9ce8b4316188cc557a7e716e89e8223be2144c85c790fb15.jpg" 
+            },
+            { 
+                name: "Fortnite", 
+                image: "https://i.ytimg.com/vi/adGdyCdvKz4/maxresdefault.jpg" 
+            },
+            { 
+                name: "Clash of Clans", 
+                image: "https://thumb.viva.id/vivadigital/1265x711/2025/07/03/68664a4849263-clash-of-clans_digital.jpg" 
+            },
+            { 
+                name: "Dota 2", 
+                image: "https://cdn.steamstatic.com/apps/dota2/images/dota2_social.jpg" 
+            },
+            { 
+                name: "Counter Strike 2", 
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/730/capsule_616x353.jpg?t=1749053861" 
+            },
+            { 
+                name: "Among Us", 
+                image: "https://upload.wikimedia.org/wikipedia/id/7/72/AmongUs_CoverArt.jpg" 
+            },
+            { 
+                name: "Super Sus", 
+                image: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2920270/capsule_616x353.jpg?t=1725626076" 
+            },
+            { 
+                name: "FC Mobile", 
+                image: "https://i0.wp.com/hardwareholic.com/wp-content/uploads/2023/09/EA-SPORTS-FC-MOBILE_Cover-Art-jpg.webp?fit=1920%2C1080&ssl=1" 
+            },
+            { 
+                name: "eFootball", 
+                image: "https://store-images.s-microsoft.com/image/apps.172.14422652290628995.fd287f0c-f737-4084-ae1c-7d3738acfe04.2b58f52c-5313-4a0f-a8fa-4a65752fb9e6?q=90&w=480&h=270" 
+            },
+            { 
+                name: "Brawl Stars", 
+                image: "https://www.klicksafe.eu/fileadmin/_processed_/0/5/csm_Sharepic_Brawl-Stars_fb8f88592e.png" 
+            },
+            { 
+                name: "GTA 5 Online", 
+                image: "https://media-rockstargames-com.akamaized.net/tina-uploads/posts/4ka18ao8a4o227/632b5c8862ffdfbad33eb015f78d3ba5b90fa991.jpg" 
+            },
+            { 
+                name: "Arena Of Valor", 
+                image: "https://asset-a.grid.id/crop/0x0:0x0/x/photo/2018/08/26/2946618269.jpg" 
+            },
+            { 
+                name: "Minecraft", 
+                image: "https://www.nintendo.com/eu/media/images/10_share_images/games_15/nintendo_switch_4/2x1_NSwitch_Minecraft.jpg" 
+            },
+            { 
+                name: "The Sims 4", 
+                image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1222670/capsule_616x353.jpg?t=1760029137" 
+            },
+            { 
+                name: "Pokemon GO", 
+                image: "https://lh3.googleusercontent.com/3Pu9wd7lO3p6WCQpBCZshWRVVpIoW6mwgqgdV_Ra_kWGI_CcywB_01bS28ccYlw8ekaj1LNFmDwTfxKVpN2yppjKuBnlWJgNacRKuIOKUUKrYQ=w1440-e365" 
+            },
+            { 
+                name: "Stumble Guys", 
+                image: "https://live-assets.web.stumbleguys.com/cms/website_309b26b7bc.webp" 
+            },
+            { 
+                name: "Starrail", 
+                image: "https://fastcdn.hoyoverse.com/content-v2/plat/155403/0a284cad2e9b7d3e9197437d7025dacc_8977824121835887001.png" 
+            },
+            { 
+                name: "Arena Breakout", 
+                image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2073620/793f628b8512c20082cb30b0ffcbe9cfb580b988/capsule_616x353.jpg?t=1762418793" 
+            },
+            { 
+                name: "Forza Horizon 5", 
+                image: "https://prabumulihpos.bacakoran.co/upload/6bc69dbb4e9d4cf4aee92377e4c516d4.png" 
+            },
+            { 
+                name: "BloodStrike", 
+                image: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3199170/eeab00314314192f57bbdf91b91f8b871f890ce5/capsule_616x353.jpg?t=1748342194" 
+            },
+            { 
+                name: "Delta Force", 
+                image: "https://cdn1.epicgames.com/spt-assets/5e13bf477ca8474e9bd01ae88d6710e7/delta-force-1j7ci.jpg" 
+            },
+        ];
+
+        // Other categories data (non-game)
+        const otherCategories = [
+            { 
+                name: "GoPay", 
+                image: "https://lelogama.go-jek.com/post_featured_image/9.jpg" 
+            },
+            { 
+                name: "OVO", 
+                image: "https://visious.co/wp-content/uploads/2024/01/cover.png" 
+            },
+            { 
+                name: "DANA", 
+                image: "https://idwebhost.com/blog/wp-content/uploads/2025/02/193_aplikasi-dana-fungsi-fitur-dan-cara-membuat-akunnya.webp" 
+            },
+            { 
+                name: "LinkAja", 
+                image: "https://www.jaringanprima.co.id/media/image/originals/post/2024/06/13/mudahkan-hari-harimu-dengan-top-up-di-linkaja.png" 
+            },
+            { 
+                name: "ShopeePay", 
+                image: "https://fahum.umsu.ac.id/blog/wp-content/uploads/2024/12/cara-top-up-saldo-shopeepay-melalui-indomaret-dan-alfamart.webp" 
+            },
+            { 
+                name: "Telkomsel", 
+                image: "https://assets.telkomsel.com/public/2025-04/paket-esim-telkomsel.jpg?VersionId=pu1FhAH_VKq1zU092u7VgJ.CKRIvoTTH" 
+            },
+            { 
+                name: "Tri", 
+                image: "https://www.julo.co.id/sites/default/files/2025-01/logo_3.webp" 
+            },
+            { 
+                name: "Im3 Ooredoo", 
+                image: "https://gadgetren.com/wp-content/uploads/2022/01/IM3-Ooredoo-Logo.jpg" 
+            },
+            { 
+                name: "Axis", 
+                image: "https://mediaindonesia.gumlet.io/news/2023/11/60f395d7feaf3dceb49f913bf6e4d5c0.jpg?w=376&dpr=2.6" 
+            },
+            { 
+                name: "XL Axiata", 
+                image: "https://blob.cloudcomputing.id/images/1c171b3f-d8ef-439d-a451-82e5c062b932/xl-axiata-l-min.jpg" 
+            },
+            { 
+                name: "Prime Video", 
+                image: "https://m.media-amazon.com/images/G/01/primevideo/seo/primevideo-seo-logo.png" 
+            },
+            { 
+                name: "Netflix", 
+                image: "https://cdn.premiumportal.id/be/uploads/posts/post-1744997975747.jpg" 
+            },
+            { 
+                name: "Spotify Premium", 
+                image: "https://asset.kompas.com/crops/CH_0kp3-du8osIN04WbxQFSgKGY=/206x0:1847x1094/1200x800/data/photo/2025/08/05/6891491976aa6.jpg" 
+            },
+            { 
+                name: "Vidio Platinum", 
+                image: "https://cdn.aptoide.com/imgs/5/2/3/52303dc3e3c8e222c662f1665f916caa_fgraphic.png" 
+            },
+            { 
+                name: "Disney+ Hotstar", 
+                image: "https://statik.tempo.co/data/2023/02/08/id_1179605/1179605_720.jpg" 
+            },
+            { 
+                name: "Epic Games", 
+                image: "https://cdn2.unrealengine.com/egs-twitchchannel-generic-offline-1920x1080-9d2573f00465.png" 
+            },
+            { 
+                name: "Viu Premium", 
+                image: "https://www.viu.com/ott/id/articles/wp-content/uploads/2021/10/viu-premium-1.jpeg" 
+            },
+            { 
+                name: "Google Play", 
+                image: "https://static0.anpoimages.com/wordpress/wp-content/uploads/2022/06/what-is-google-play-hero.jpg" 
+            },
+            { 
+                name: "Apple App Store", 
+                image: "https://image.idn.media/post/20250422/app-store-d0bd5e3a4f2c9b747edc3461be44ca38.jpg" 
+            },
+            { 
+                name: "Steam Wallet", 
+                image: "https://cdn.fastly.steamstatic.com/store/home/store_home_share.jpg" 
+            }
+        ];
+
+// Generate game cards
+const gamesGrid = document.querySelector('.games-grid');
+
+popularGames.forEach(game => {
+    const gameCard = document.createElement('div');
+    gameCard.className = 'game-card';
+    
+    gameCard.innerHTML = `
+        <div class="game-img" style="background-image: url('${game.image}')">
+        </div>
+        <div class="game-name">${game.name}</div>
+    `;
+    
+    // Add click event for Mobile Legends
+    if (game.name === 'Mobile Legends') {
+        gameCard.style.cursor = 'pointer';
+        gameCard.addEventListener('click', function() {
+            window.location.href = 'mlbb.html';
+        });
+    }
+    // Add click event for Mobile Legends
+    if (game.name === 'Roblox') {
+        gameCard.style.cursor = 'pointer';
+        gameCard.addEventListener('click', function() {
+            window.location.href = 'roblox.html';
+        });
+    }
+    
+    gamesGrid.appendChild(gameCard);
+});
+        // Generate category cards
+        const categoriesGrid = document.querySelectorAll('.categories-grid')[0];
+        
+        categories.forEach(category => {
+            const categoryCard = document.createElement('div');
+            categoryCard.className = 'category-card';
+            
+            categoryCard.innerHTML = `
+                <div class="category-img" style="background-image: url('${category.image}')">
+                </div>
+                <div class="category-name">${category.name}</div>
+            `;
+            
+            categoriesGrid.appendChild(categoryCard);
+        });
+
+        // Generate other category cards
+        const otherCategoriesGrid = document.querySelector('.other-categories-grid');
+        
+        otherCategories.forEach(category => {
+            const categoryCard = document.createElement('div');
+            categoryCard.className = 'other-category-card';
+            
+            categoryCard.innerHTML = `
+                <div class="other-category-img" style="background-image: url('${category.image}')">
+                </div>
+                <div class="other-category-name">${category.name}</div>
+            `;
+            
+            otherCategoriesGrid.appendChild(categoryCard);
+        });
+    </script>
+</body>
+</html>
